@@ -42,11 +42,26 @@ class Router {
         try {
             call_user_func_array([$this->controller, $this->method], $this->params);
         } catch (\Throwable $e) {
-            echo "<pre style='color:red'>";
-            echo "Router Error: " . $e->getMessage() . "\n";
-            echo $e->getFile() . ':' . $e->getLine() . "\n";
-            echo $e->getTraceAsString();
-            echo "</pre>";
+            // Log error instead of displaying it
+            error_log("Router Error: " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine());
+            error_log($e->getTraceAsString());
+            
+            // Check if this is an AJAX request
+            if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+                // Return JSON error for AJAX requests
+                header('Content-Type: application/json');
+                http_response_code(500);
+                echo json_encode([
+                    'status' => 'error',
+                    'message' => 'حدث خطأ في الخادم'
+                ]);
+            } else {
+                // Show error page for regular requests
+                echo "<!DOCTYPE html><html><head><title>خطأ</title></head><body>";
+                echo "<h1>حدث خطأ</h1>";
+                echo "<p>عذراً، حدث خطأ أثناء معالجة طلبك.</p>";
+                echo "</body></html>";
+            }
             exit;
         }
     }

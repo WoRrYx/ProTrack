@@ -3,7 +3,7 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 
-class Notifications extends Controller { // Class name matches file name (mapped by router usually, but standard is NotificationController. Let's use Notifications to match URL /notifications/...)
+class NotificationsController extends Controller { // Class name matches file name (mapped by router usually, but standard is NotificationController. Let's use Notifications to match URL /notifications/...)
     private $notificationModel;
 
     public function __construct() {

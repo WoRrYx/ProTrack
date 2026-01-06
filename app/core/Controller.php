@@ -24,6 +24,11 @@ class Controller {
     
     // Helper for JSON responses
     public function jsonResponse($data, $statusCode = 200) {
+        // Clean any output that might have been sent (warnings, errors, etc.)
+        if (ob_get_length()) {
+            ob_clean();
+        }
+        
         header('Content-Type: application/json');
         http_response_code($statusCode);
         echo json_encode($data);

@@ -1,10 +1,12 @@
 <?php
 // public/index.php
 
-// Enable error reporting for debugging
+// Error reporting - log errors but don't display them
+// This prevents PHP warnings/notices from corrupting JSON responses
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', '0');  // Don't display errors to browser
+ini_set('display_startup_errors', '0');
+ini_set('log_errors', '1');  // Log errors to file instead
 
 // Start Session
 session_start();
